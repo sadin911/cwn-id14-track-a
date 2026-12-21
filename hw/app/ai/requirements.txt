@@ -1,0 +1,9 @@
+# ติดตั้งบนเครื่องที่เช่า (image pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime แบบ LAB 1)
+ultralytics==8.4.251
+fastapi
+uvicorn[standard]
+aiohttp
+roboflow
+matplotlib
+pyyaml
+udocker
