@@ -1,5 +1,5 @@
 """ค่าที่ใช้ร่วมกันของสคริปต์ฝั่ง GPU (ข้อ 7 SiteGate · แทร็ก A)"""
-import csv, datetime, hashlib, json, os
+import csv, re, datetime, hashlib, json, os
 
 EXAMINEE, TRACK = 14, "a"
 CLASSES_USED = {"P": "Person", "NH": "NO-Hardhat", "NM": "NO-Mask", "NV": "NO-Safety Vest"}
@@ -7,8 +7,8 @@ CLASSES_USED = {"P": "Person", "NH": "NO-Hardhat", "NM": "NO-Mask", "NV": "NO-Sa
 
 def nonce() -> str:
     n = os.environ.get("NONCE", "").strip()
-    if len(n) != 12 or not n.isalnum() or n.lower() != n:
-        raise SystemExit("NONCE ต้องเป็น a-z0-9 12 ตัว (ผู้สอนแจกวัน T0)")
+    if not re.fullmatch(r"[a-z0-9]{6,}", n):
+        raise SystemExit("ตั้ง NONCE ของข้อนี้ก่อน (a-z0-9 · จาก Google Sheet ของผู้สอน)")
     return n
 
 

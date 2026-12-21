@@ -11,8 +11,8 @@ http {
     log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|@@TAG@@';
     access_log /root/hw/results/serving/nginx_access.log hw;
     server_tokens off;
-    client_max_body_size 6m;
-    client_body_buffer_size 6m;
+    client_max_body_size 32m;
+    client_body_buffer_size 8m;
 
     # API key อยู่ในไฟล์แยก /root/hw/secrets/api_key_map.conf (chmod 600 · ไม่อยู่ใน results/ และไม่ถูก commit)
     # ไฟล์นั้นมีแค่: map $http_authorization $hw_auth_ok { "Bearer <KEY>" 1; default 0; }

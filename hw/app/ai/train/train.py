@@ -80,6 +80,9 @@ train_seconds = time.time() - T0
 tlog.close(); vlog.close()
 run = W / "run" / "weights"
 shutil.copy(run / "best.pt", W / "best.pt")
+(out / "weights").mkdir(exist_ok=True)   # recorder ต้องเห็น sha256 ของ asset ใน Release ใต้ ~/hw/results/train/weights/ ก่อน teardown (K5)
+for n in ("best.pt", "baseline.pt"):
+    shutil.copy(W / n, out / "weights" / n)
 best_epoch = 0
 with open(out / "val-log.csv") as f:
     rows = list(csv.DictReader(f)); best_epoch = int(max(rows, key=lambda r: float(r["val_metric"]))["epoch"]) if rows else 0
