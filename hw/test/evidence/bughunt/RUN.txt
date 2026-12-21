@@ -1,0 +1,6 @@
+  ✘   6 TC-R2-3 NM=2 · p5_nh0_nm2_nv0 → ALERT (1.4s)
+  ✘   9 TC-R3-2 P=4 NV=2 (50% พอดี) · p4_nh0_nm0_nv2 → WARN (1.5s)
+  ✘  29 TC-G3-2 ชุดด่วน 6 รูปปฏิเสธทั้งชุด
+    Error: expect(locator).toContainText(expected) failed
+  3 failed
+  38 passed (1.4m)
