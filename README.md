@@ -35,7 +35,7 @@ npm install
 npx playwright test
 ```
 
-ต้องเปิดโหมดจำลองไว้ก่อน (เว็บที่ `:3430`) · ชุดทดสอบมี 41 Test Case · ทดสอบ `BUG_MODE=1` โดยตั้งค่าใน `hw/app/.env` แล้วเปิดระบบใหม่
+ต้องเปิดโหมดจำลองไว้ก่อน (เว็บที่ `:3430`) · ชุดทดสอบมี 42 Test Case · ทดสอบ `BUG_MODE=1` โดยตั้งค่าใน `hw/app/.env` แล้วเปิดระบบใหม่
 
 ## เอกสาร
 
@@ -45,9 +45,9 @@ npx playwright test
 | A2 Requirement | [hw/docs/REQUIREMENTS.md](hw/docs/REQUIREMENTS.md) |
 | A3 Design | [hw/docs/DESIGN.md](hw/docs/DESIGN.md) |
 | A4 ข้อมูลทดสอบ · บั๊กลับ | [hw/docs/TEST-DATA.md](hw/docs/TEST-DATA.md) · [hw/docs/BUGS-SECRET.md](hw/docs/BUGS-SECRET.md) |
-| D1 Charter · สำรวจ | [hw/test/CHARTERS.md](hw/test/CHARTERS.md) · [hw/test/EXPLORATION.md](hw/test/EXPLORATION.md) (ยังไม่ได้สำรวจ) |
+| D1 Charter · สำรวจ | [hw/test/CHARTERS.md](hw/test/CHARTERS.md) · [hw/test/EXPLORATION.md](hw/test/EXPLORATION.md) |
 | D2 Test Plan | [hw/test/TEST-PLAN.md](hw/test/TEST-PLAN.md) |
-| D3 ตรวจไขว้ | [hw/test/PLAN-REVIEW.md](hw/test/PLAN-REVIEW.md) (ยังไม่ได้ตรวจ) |
+| D3 ตรวจไขว้ | [hw/test/PLAN-REVIEW.md](hw/test/PLAN-REVIEW.md) · คำตอบดิบ `hw/results/answers/` |
 | D4 รายงานทดสอบ · GIF | [hw/test/TEST-REPORT.md](hw/test/TEST-REPORT.md) · `hw/evidence/gif/TC-*.gif` |
 | D5 Bug Hunt | [hw/test/BUG-HUNT.md](hw/test/BUG-HUNT.md) · `hw/test/evidence/bughunt/` |
 
@@ -57,15 +57,16 @@ npx playwright test
 |---|---|---|
 | เว็บโหมดจำลอง (`AI_MODE=mock`) | ทำแล้ว | web + db + nginx + mock-ai-0/1 · กติกา R1–R4 · G1–G12 · `BUG_MODE=1` |
 | เอกสารระยะ A1–A4 | ทำแล้ว | `hw/docs/` |
-| ทดสอบ D2 (Test Plan) · D4 (Playwright + GIF) · D5 (Bug Hunt) | ทำแล้ว | 41 Test Case ผ่านครบในโหมดจำลอง · รัน `BUG_MODE=1` ล้ม 3 ข้อ (TC-R2-3 · TC-R3-2 · TC-G3-2) · GIF ครบ 41 ไฟล์ |
-| nonce และ tag `hw-14a-2ok9u6` | ได้รับแล้ว | ตั้ง `STUDENT_TAG=hw-14a-2ok9u6` ในโหมดจำลองแล้ว |
-| ระยะ M (เทรนโมเดล) | ยังไม่ได้ทำ | ต้องใช้ GPU เช่า |
-| ระยะ C (Serving · วัดคุณภาพบนชุดวัดผลลับ · loadgen · Failover บน GPU) | ยังไม่ได้ทำ | ยังไม่มีผล F1 · p95 · ความจุ ใดๆ |
-| branch `evidence-live` · Release `hw-final` (`best.pt` · `baseline.pt`) | ยังไม่ได้ทำ | |
-| ระยะ B (`plan/` · `agent-team/`) | ยังไม่ได้ทำ | B1–B3 ต้องมาจากการรัน `dag-planner` และ `agent-team` จริง |
-| D1 สำรวจด้วย `playwright-cli` | ยังไม่ได้ทำ | มีเฉพาะ Charter |
-| D3 ตรวจไขว้ Test Plan ด้วย CLI อีกค่าย | ยังไม่ได้ทำ | |
-| E1–E3 ปิดงาน (`results/cost.md` · `evidence/PRECHECK.txt` · `DELIVERY.md`) | ยังไม่ได้ทำ | |
-| `submission.json` (`employee_id` · `tag` · `hw_final_commit`) | ยังไม่ครบ | ใส่รหัสพนักงานและ tag แล้ว · รอ commit ของ tag `hw-final` |
+| D1 สำรวจตาม Charter | ทำแล้ว | สำรวจครบ 5 charter · 30 ข้อ · พบ 12 ประเด็น (เว็บผิด 6 · รุนแรงสูง 2) · ใช้สคริปต์ Playwright เพราะเครื่องไม่มี `playwright-cli` |
+| D2 · D4 · D5 ทดสอบ | ทำแล้ว | 42 Test Case ผ่านครบในโหมดจำลอง · รัน `BUG_MODE=1` ผ่าน 39 ล้ม 3 ข้อ (TC-R2-3 · TC-R3-2 · TC-G3-2) = จับได้ 3 จาก 3 · GIF ครบ 42 ไฟล์ |
+| D3 ตรวจไขว้ Test Plan | ทำแล้ว | Google Gemini ผ่าน Antigravity IDE · ข้อรุนแรงสูง 3 → แก้เหลือ 0 |
+| ระยะ M (เทรนโมเดล) | ทำแล้ว | YOLO11s · 30 epoch · validation `f1_no_hardhat` 0.946 (Baseline 0.318) · ดู `hw/results/train/COMPARE.md` |
+| ระยะ C (Serving บน GPU) | ทำแล้ว | ความจุ c1 48 · c2 128 · c3 256 · E2E 10/10 · failover รอบแรกไม่ผ่าน (ผิดพลาด 3 คำขอช่วง 40–90 วินาที) · รอบ 2 หลังแก้ `proxy_next_upstream_tries` ผ่าน · ดู `hw/results/serving/SERVING.md` |
+| branch `evidence-live` | ทำแล้ว | heartbeat · timelapse `train.mp4` · `eval.mp4` · commit ปิดงาน (`instances_empty.txt` · `vast_backcheck.mp4` · `vast_billing.csv`) |
+| E1 ปิดงาน · `results/cost.md` | ทำแล้ว | $0.803 (2 instance) ตรงกับ `vast_billing.csv` |
+| E3 `hw/DELIVERY.md` | ทำแล้ว | ส่งมอบได้แบบมีเงื่อนไข |
+| Release `hw-final` (`best.pt` · `baseline.pt`) | ทำตอนติด tag | |
+| ระยะ B (`plan/` · `agent-team/`) | ไม่ได้ทำ | ไม่มีบันทึกจากการรัน `dag-planner` และ `agent-team` จริง จึงไม่เขียนย้อนหลัง |
+| `hw/PROMPTS.md` | ไม่ครบ | เก็บได้เฉพาะพรอมต์และคำตอบของ D3 ใน `hw/results/answers/` |
 
-ผลของโหมดจำลองไม่ใช่ผลของโมเดลจริง · repository นี้ยังไม่พร้อมส่งตามเกณฑ์ทั้งหมดของโจทย์
+ข้อที่ยังไม่ผ่าน: failover รอบแรกไม่ผ่าน · ข้อบกพร่องรุนแรงสูง 2 ข้อจาก D1 ยังไม่ได้แก้โค้ด · รายละเอียดใน [hw/DELIVERY.md](hw/DELIVERY.md)
