@@ -240,7 +240,7 @@ docker compose up -d --build
 ```
 
 - หลังคำสั่งที่ 3 จบ `GET http://127.0.0.1:3430/api/health` ต้องตอบ 200 `{"status":"ok"}` ภายใน 600 วินาที โดยไม่แก้ไฟล์ใด
-- `.env.example` (โหมดจำลอง): `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-14a-unset` (ค่าชั่วคราว จะเปลี่ยนเป็น `hw-14a-<nonce6>` เมื่อได้ nonce) · `AI_API_KEY=hw-mock-key`
+- `.env.example` (โหมดจำลอง): `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-14a-2ok9u6` (ค่าชั่วคราว จะเปลี่ยนเป็น `hw-14a-<nonce6>` เมื่อได้ nonce) · `AI_API_KEY=hw-mock-key`
 - service ใน `docker-compose.yml`: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`
 - พอร์ต: เว็บ **3430** (เปิดออกเครื่อง) · NGINX 8080 · mock-ai 8000 · PostgreSQL 5432 (สองส่วนหลังอยู่ในเครือข่ายภายใน compose ไม่เปิดออก)
 - NGINX ใช้ `least_conn` + Failover และเขียนล็อกที่ `hw/app/logs/nginx_access.log`

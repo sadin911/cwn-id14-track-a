@@ -58,7 +58,7 @@ npx playwright test
 | เว็บโหมดจำลอง (`AI_MODE=mock`) | ทำแล้ว | web + db + nginx + mock-ai-0/1 · กติกา R1–R4 · G1–G12 · `BUG_MODE=1` |
 | เอกสารระยะ A1–A4 | ทำแล้ว | `hw/docs/` |
 | ทดสอบ D2 (Test Plan) · D4 (Playwright + GIF) · D5 (Bug Hunt) | ทำแล้ว | 41 Test Case ผ่านครบในโหมดจำลอง · รัน `BUG_MODE=1` ล้ม 3 ข้อ (TC-R2-3 · TC-R3-2 · TC-G3-2) · GIF ครบ 41 ไฟล์ |
-| nonce และ tag `hw-14a-<nonce6>` | ยังไม่ได้ทำ | รอผู้สอนแจกในวัน T0 · ตอนนี้ `STUDENT_TAG=hw-14a-unset` |
+| nonce และ tag `hw-14a-2ok9u6` | ได้รับแล้ว | ตั้ง `STUDENT_TAG=hw-14a-2ok9u6` ในโหมดจำลองแล้ว |
 | ระยะ M (เทรนโมเดล) | ยังไม่ได้ทำ | ต้องใช้ GPU เช่า |
 | ระยะ C (Serving · วัดคุณภาพบนชุดวัดผลลับ · loadgen · Failover บน GPU) | ยังไม่ได้ทำ | ยังไม่มีผล F1 · p95 · ความจุ ใดๆ |
 | branch `evidence-live` · Release `hw-final` (`best.pt` · `baseline.pt`) | ยังไม่ได้ทำ | |

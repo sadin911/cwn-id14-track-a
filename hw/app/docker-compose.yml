@@ -17,7 +17,7 @@ services:
       ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
       TEST_KEY: ${TEST_KEY:-hw-test-key}
       BUG_MODE: ${BUG_MODE:-0}
-      STUDENT_TAG: ${STUDENT_TAG:-hw-14a-unset}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-14a-2ok9u6}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
       GIT_COMMIT: ${GIT_COMMIT:-dev}
@@ -26,7 +26,7 @@ services:
     image: nginx:1.27-alpine
     ports: ["127.0.0.1:8080:8080"]   # ให้ eval/loadgen บนเครื่องเราซ้อมยิงผ่าน NGINX ได้
     depends_on: [mock-ai-0, mock-ai-1]
-    environment: { AI_API_KEY: "${AI_API_KEY:-hw-mock-key}", STUDENT_TAG: "${STUDENT_TAG:-hw-14a-unset}" }
+    environment: { AI_API_KEY: "${AI_API_KEY:-hw-mock-key}", STUDENT_TAG: "${STUDENT_TAG:-hw-14a-2ok9u6}" }
     volumes:
       - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./logs:/var/log/hw
