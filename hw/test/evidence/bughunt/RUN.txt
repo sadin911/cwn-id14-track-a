@@ -1,3 +1,12 @@
+# รอบหลังแก้แผนตามการตรวจไขว้ D3 (42 ข้อ) · BUG_MODE=1 · เริ่ม 2026-12-21T20:57:21Z · web ที่พอร์ต 3431
+  ✘   6 TC-R2-3 NM=2 · p5_nh0_nm2_nv0 → ALERT (2.6s)
+  ✘   9 TC-R3-2 P=4 NV=2 (50% พอดี) · p4_nh0_nm0_nv2 → WARN (2.6s)
+  ✘  30 TC-G3-2 ชุดด่วน 6 รูปปฏิเสธทั้งชุด (6.7s)
+    Error: expect(locator).toContainText(expected) failed
+  3 failed
+  39 passed (2.2m)
+
+# รอบก่อนหน้า (41 ข้อ ก่อนตรวจไขว้ D3)
   ✘   6 TC-R2-3 NM=2 · p5_nh0_nm2_nv0 → ALERT (1.4s)
   ✘   9 TC-R3-2 P=4 NV=2 (50% พอดี) · p4_nh0_nm0_nv2 → WARN (1.5s)
   ✘  29 TC-G3-2 ชุดด่วน 6 รูปปฏิเสธทั้งชุด
