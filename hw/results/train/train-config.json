@@ -1,0 +1,167 @@
+{
+  "tag": "hw-14a-2ok9u6",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 1942081456,
+  "epochs": 30,
+  "epochs_planned": 30,
+  "batch_size": 32,
+  "learning_rate": 0.01,
+  "optimizer": "auto (ultralytics)",
+  "image_size": 640,
+  "gpus": 1,
+  "conf_threshold": 0.25,
+  "selected_checkpoint": "best.pt (mAP50 สูงสุดบน validation · ultralytics fitness)",
+  "baseline_checkpoint": "baseline.pt (end of epoch 3)",
+  "train_seconds": 369.0,
+  "total_optimizer_steps": 2460,
+  "started_utc": "2026-12-21T16:11:01.258Z",
+  "finished_utc": "2026-12-21T16:17:10.574Z",
+  "device": "NVIDIA GeForce RTX 3090",
+  "splits_used": {
+    "train": "train (2,605)",
+    "val": "valid (114)",
+    "test": "not used"
+  },
+  "conf_selection": {
+    "metric": "f1_no_hardhat on validation (114) · tie → status_agreement",
+    "sweep": [
+      {
+        "conf_threshold": 0.1,
+        "f1_no_hardhat": 0.933,
+        "status_agreement": 85.1,
+        "tp": 35,
+        "fp": 3,
+        "fn": 2
+      },
+      {
+        "conf_threshold": 0.15,
+        "f1_no_hardhat": 0.946,
+        "status_agreement": 86.8,
+        "tp": 35,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "conf_threshold": 0.2,
+        "f1_no_hardhat": 0.946,
+        "status_agreement": 87.7,
+        "tp": 35,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "conf_threshold": 0.25,
+        "f1_no_hardhat": 0.946,
+        "status_agreement": 89.5,
+        "tp": 35,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "conf_threshold": 0.3,
+        "f1_no_hardhat": 0.946,
+        "status_agreement": 86.8,
+        "tp": 35,
+        "fp": 2,
+        "fn": 2
+      },
+      {
+        "conf_threshold": 0.35,
+        "f1_no_hardhat": 0.932,
+        "status_agreement": 85.1,
+        "tp": 34,
+        "fp": 2,
+        "fn": 3
+      },
+      {
+        "conf_threshold": 0.4,
+        "f1_no_hardhat": 0.917,
+        "status_agreement": 81.6,
+        "tp": 33,
+        "fp": 2,
+        "fn": 4
+      },
+      {
+        "conf_threshold": 0.45,
+        "f1_no_hardhat": 0.901,
+        "status_agreement": 81.6,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5
+      },
+      {
+        "conf_threshold": 0.5,
+        "f1_no_hardhat": 0.901,
+        "status_agreement": 82.5,
+        "tp": 32,
+        "fp": 2,
+        "fn": 5
+      },
+      {
+        "conf_threshold": 0.55,
+        "f1_no_hardhat": 0.899,
+        "status_agreement": 79.8,
+        "tp": 31,
+        "fp": 1,
+        "fn": 6
+      },
+      {
+        "conf_threshold": 0.6,
+        "f1_no_hardhat": 0.896,
+        "status_agreement": 78.9,
+        "tp": 30,
+        "fp": 0,
+        "fn": 7
+      },
+      {
+        "conf_threshold": 0.65,
+        "f1_no_hardhat": 0.896,
+        "status_agreement": 78.1,
+        "tp": 30,
+        "fp": 0,
+        "fn": 7
+      },
+      {
+        "conf_threshold": 0.7,
+        "f1_no_hardhat": 0.879,
+        "status_agreement": 75.4,
+        "tp": 29,
+        "fp": 0,
+        "fn": 8
+      },
+      {
+        "conf_threshold": 0.75,
+        "f1_no_hardhat": 0.806,
+        "status_agreement": 71.9,
+        "tp": 25,
+        "fp": 0,
+        "fn": 12
+      },
+      {
+        "conf_threshold": 0.8,
+        "f1_no_hardhat": 0.724,
+        "status_agreement": 63.2,
+        "tp": 21,
+        "fp": 0,
+        "fn": 16
+      },
+      {
+        "conf_threshold": 0.85,
+        "f1_no_hardhat": 0.356,
+        "status_agreement": 50.9,
+        "tp": 8,
+        "fp": 0,
+        "fn": 29
+      },
+      {
+        "conf_threshold": 0.9,
+        "f1_no_hardhat": 0.15,
+        "status_agreement": 33.3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 34
+      }
+    ]
+  }
+}

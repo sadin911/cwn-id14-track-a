@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "n": 114,
+    "positives": 37,
+    "tp": 7,
+    "fp": 0,
+    "fn": 30,
+    "recall_no_hardhat": 0.189,
+    "precision_no_hardhat": 1.0,
+    "f1_no_hardhat": 0.318,
+    "status_agreement": 43.9
+  },
+  "trained": {
+    "n": 114,
+    "positives": 37,
+    "tp": 35,
+    "fp": 2,
+    "fn": 2,
+    "recall_no_hardhat": 0.946,
+    "precision_no_hardhat": 0.946,
+    "f1_no_hardhat": 0.946,
+    "status_agreement": 89.5
+  }
+}

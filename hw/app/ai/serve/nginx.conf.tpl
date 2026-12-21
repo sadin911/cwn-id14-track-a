@@ -44,7 +44,7 @@ http {
             proxy_send_timeout 30s;
             proxy_read_timeout 60s;
             proxy_next_upstream error timeout non_idempotent;
-            proxy_next_upstream_tries 2;
+            proxy_next_upstream_tries 0;   # 0 = ลองได้ทุก upstream (รอบแรกตั้ง 2 → 502 เมื่อ 2 พอร์ตของ GPU 1 ที่ตายถูกลองพร้อมกันหลัง fail_timeout)
         }
 
         location / { return 404 '{"detail":"not found"}\n'; }

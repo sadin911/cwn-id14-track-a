@@ -1,0 +1,18 @@
+{
+  "tag": "hw-14a-2ok9u6",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 369.0,
+  "best_epoch": 29,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "5382c7fb0c3bf7f5a01e9fdd6bfed833e087450762484849cebcc2c4d4c196de",
+      "bytes": 19181786
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "90854452ab047f148dd7c861dbf9d716731b5f9698d1ceb5dc0d653984ecc006",
+      "bytes": 94886243
+    }
+  ]
+}
