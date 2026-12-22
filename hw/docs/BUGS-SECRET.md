@@ -28,12 +28,12 @@ const urgentMax = cfg.bug ? 6 : 5;                                             /
 
 `dispatcher.js` เรียก `statusFromAnswer(answer, cfg.bug)` ทุกครั้งที่ประมวลผลรายการ จึงมีผลทั้งโหมดจำลองและโหมด GPU
 
-## ผลของ `BUG_MODE=1` ต่อชุดทดสอบ 41 ข้อ
+## ผลของ `BUG_MODE=1` ต่อชุดทดสอบ 53 ข้อ
 
 | ผล | จำนวน | รายการ |
 |---|---|---|
 | ไม่ผ่าน | 3 | TC-R2-3 · TC-R3-2 · TC-G3-2 |
-| ผ่าน | 38 | ที่เหลือทั้งหมด (เช่น TC-R2-2 NM = 1 → `WARN` · TC-R2-4 NM = 3 → `ALERT` · TC-R3-1/3 · TC-G3-1 · TC-PRI-2 ยังผ่านเพราะไม่ติดเส้นที่ถูกบิด) |
+| ผ่าน | 50 | ที่เหลือทั้งหมด (เช่น TC-R2-2 NM = 1 → `WARN` · TC-R2-4 NM = 3 → `ALERT` · TC-R3-1/3 · TC-G3-1 · TC-PRI-2 ยังผ่านเพราะไม่ติดเส้นที่ถูกบิด) |
 
 หลักฐาน: `hw/test/evidence/bughunt/RUN.txt` · GIF `TC-R2-3.gif` · `TC-R3-2.gif` · `TC-G3-2.gif` (ใน `hw/test/evidence/bughunt/`) · รายละเอียดใน [BUG-HUNT.md](../test/BUG-HUNT.md)
 

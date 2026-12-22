@@ -4,6 +4,15 @@ import { PROBLEM } from './problem.js';
 const FINAL = ['OK', 'WARN', 'ALERT', 'INVALID', 'ERROR'];
 export const todayBkk = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
 
+export function isValidReportDate(date) {
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const [year, month, day] = date.split('-').map(Number);
+  if (year < 1 || month < 1 || month > 12) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return day >= 1 && day <= daysInMonth[month - 1];
+}
+
 // G9: OK ÷ (OK+WARN+ALERT) × 100 ปัดครึ่งขึ้น 1 ตำแหน่ง (เลขจำนวนเต็ม ×10) · ตัวหาร 0 → NA
 export function okRateX10(ok, warn, alert) {
   const d = ok + warn + alert;

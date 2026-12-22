@@ -1,0 +1,77 @@
+▶ run sitegate-r2-20261222-091115 · run directory /workspace/.agent-team/sitegate-r2-20261222-091115
+· บัญชีที่อนุญาต: cyolo1, cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@09:10:59, cyolo2=พร้อม@09:10:59, yolo1=พร้อม@09:10:57
+· แผน: B01→cyolo1, B02→yolo/cyolo/cyolo, B04→yolo/cyolo, B10→yolo1, B03→cyolo2, B06→cyolo1, B08→yolo1, B07→cyolo2, B05→yolo1, B09→cyolo1, B11→yolo/cyolo, B12→cyolo2
+▶ B01 → cyolo1 (gpt-6-luna/low)
+▶ run sitegate-r2-20261222-091313 · run directory /workspace/.agent-team/sitegate-r2-20261222-091313
+· บัญชีที่อนุญาต: cyolo1, cyolo2, yolo1, yolo2
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo1=พร้อม@09:12:56, cyolo2=พร้อม@09:12:56, yolo1=พร้อม@09:12:54, yolo2=พร้อม@09:12:54
+· แผน: B01→cyolo1, B02→yolo/cyolo/yolo, B03→cyolo2, B04→yolo/cyolo, B06→cyolo1, B07→cyolo2, B10→yolo1, B05→yolo2, B08→yolo1, B09→cyolo1, B11→yolo/cyolo, B12→cyolo2
+▶ B01 → cyolo1 (gpt-6-luna/low)
+✔ B01 ← cyolo1 56.6s in=177514 out=2322 
+▶ B08 → yolo1 (sonnet/medium)
+▶ B07 → cyolo2 (gpt-6-luna/medium)
+▶ B10 → yolo1 (sonnet/medium)
+▶ B04#w1 → yolo2 (opus/high)
+▶ B03 → cyolo2 (gpt-6-luna/medium)
+▶ B06 → cyolo1 (gpt-6-luna/medium)
+▶ B02#A → yolo2 (sonnet/medium)
+▶ B02#B → cyolo1 (gpt-6-luna/medium)
+✔ B03 ← cyolo2 23.8s in=71856 out=624 
+✔ B02#B ← cyolo1 30.6s in=69152 out=1096 
+✔ B02#A ← yolo2 36.8s in=8 out=3911 
+▶ B02#judge → yolo1 (sonnet/medium)
+✔ B07 ← cyolo2 39.1s in=71188 out=1478 
+✔ B06 ← cyolo1 44.6s in=111519 out=1696 
+✔ B10 ← yolo1 55.5s in=16 out=5424 
+✔ B08 ← yolo1 64.2s in=14 out=8381 
+✔ B02#judge ← yolo1 27.4s in=6 out=4057 
+▶ B05 → yolo2 (opus/high)
+✔ B04#w1 ← yolo2 66.2s in=16 out=6099 
+▶ B04#r1 → cyolo2 (gpt-6-luna/high)
+✔ B04#r1 ← cyolo2 24.0s in=35898 out=920 
+▶ B04#w2 → yolo1 (opus/high)
+✔ B04#w2 ← yolo1 116.2s in=26 out=7156 
+▶ B04#r2 → cyolo2 (gpt-6-luna/high)
+✔ B04#r2 ← cyolo2 23.4s in=57889 out=833 
+✔ B04 APPROVED ในรอบ 2
+✔ B05 ← yolo2 196.8s in=40 out=14524 
+▶ B09 → cyolo1 (gpt-6-luna/high)
+✔ B09 ← cyolo1 154.8s in=568595 out=7413 
+▶ B11#w1 → yolo2 (opus/high)
+✔ B11#w1 ← yolo2 288.6s in=44 out=34333 
+▶ B11#r1 → cyolo1 (gpt-6-luna/high)
+✔ B11#r1 ← cyolo1 96.5s in=321992 out=4067 
+▶ B11#w2 → yolo1 (opus/high)
+✔ B11#w2 ← yolo1 372.9s in=54 out=45260 
+▶ B11#r2 → cyolo1 (gpt-6-luna/high)
+✔ B11#r2 ← cyolo1 56.5s in=185306 out=2306 
+✔ B11 APPROVED ในรอบ 2
+▶ B12 → cyolo2 (gpt-6-luna/high)
+✔ B12 ← cyolo2 406.2s in=952329 out=5794 
+
+## สรุป run sitegate-r2-20261222-091313
+run directory: /workspace/.agent-team/sitegate-r2-20261222-091313
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo1 | gpt-6-luna/low | 56.7 | 177514 | 2322 | ok |
+| B02 | cyolo1,yolo1,yolo2 | gpt-6-luna/medium,sonnet/medium | 64.3 | 69166 | 9064 | ok |
+| B03 | cyolo2 | gpt-6-luna/medium | 23.8 | 71856 | 624 | ok |
+| B04 | cyolo2,yolo1,yolo2 | gpt-6-luna/high,opus/high | 229.8 | 93829 | 15008 | ok (APPROVED รอบ 2 โดย cyolo2) |
+| B06 | cyolo1 | gpt-6-luna/medium | 44.6 | 111519 | 1696 | ok |
+| B07 | cyolo2 | gpt-6-luna/medium | 39.1 | 71188 | 1478 | ok |
+| B10 | yolo1 | sonnet/medium | 55.5 | 16 | 5424 | ok |
+| B05 | yolo2 | opus/high | 196.8 | 40 | 14524 | ok |
+| B08 | yolo1 | sonnet/medium | 64.3 | 14 | 8381 | ok |
+| B09 | cyolo1 | gpt-6-luna/high | 154.8 | 568595 | 7413 | ok |
+| B11 | cyolo1,yolo1,yolo2 | gpt-6-luna/high,opus/high | 814.6 | 507396 | 85966 | ok (APPROVED รอบ 2 โดย cyolo1) |
+| B12 | cyolo2 | gpt-6-luna/high | 406.2 | 952329 | 5794 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | week 3% (ข้อมูล 2026-12-22 09:14) |
+| cyolo2 | week 3% (ข้อมูล 2026-12-22 09:14) |
+| yolo1 | session 41% · week 21% (ข้อมูล 2026-12-22 09:33) |
+| yolo2 | session 43% · week 22% (ข้อมูล 2026-12-22 09:37) |

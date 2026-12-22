@@ -35,7 +35,7 @@ npm install
 npx playwright test
 ```
 
-ต้องเปิดโหมดจำลองไว้ก่อน (เว็บที่ `:3430`) · ชุดทดสอบมี 42 Test Case · ทดสอบ `BUG_MODE=1` โดยตั้งค่าใน `hw/app/.env` แล้วเปิดระบบใหม่
+ต้องเปิดโหมดจำลองไว้ก่อน (เว็บที่ `:3430`) · ชุดทดสอบมี 53 Test Case (TC-FIX สั่ง `docker compose` เอง ต้องรันกับเว็บที่เปิดจาก `hw/app`) · ทดสอบ `BUG_MODE=1` โดยตั้งค่าใน `hw/app/.env` แล้วเปิดระบบใหม่
 
 ## เอกสาร
 
@@ -58,15 +58,15 @@ npx playwright test
 | เว็บโหมดจำลอง (`AI_MODE=mock`) | ทำแล้ว | web + db + nginx + mock-ai-0/1 · กติกา R1–R4 · G1–G12 · `BUG_MODE=1` |
 | เอกสารระยะ A1–A4 | ทำแล้ว | `hw/docs/` |
 | D1 สำรวจตาม Charter | ทำแล้ว | สำรวจครบ 5 charter · 30 ข้อ · พบ 12 ประเด็น (เว็บผิด 6 · รุนแรงสูง 2) · ใช้สคริปต์ Playwright เพราะเครื่องไม่มี `playwright-cli` |
-| D2 · D4 · D5 ทดสอบ | ทำแล้ว | 42 Test Case ผ่านครบในโหมดจำลอง · รัน `BUG_MODE=1` ผ่าน 39 ล้ม 3 ข้อ (TC-R2-3 · TC-R3-2 · TC-G3-2) = จับได้ 3 จาก 3 · GIF ครบ 42 ไฟล์ |
-| D3 ตรวจไขว้ Test Plan | ทำแล้ว | Google Gemini ผ่าน Antigravity IDE · ข้อรุนแรงสูง 3 → แก้เหลือ 0 |
+| D2 · D4 · D5 ทดสอบ | ทำแล้ว | 53 Test Case ผ่านครบในโหมดจำลอง · รัน `BUG_MODE=1` ผ่าน 50 ล้ม 3 ข้อ (TC-R2-3 · TC-R3-2 · TC-G3-2) = จับได้ 3 จาก 3 · GIF ครบ 53 ไฟล์ |
+| D3 ตรวจไขว้ Test Plan | ทำแล้ว | Gemini (Antigravity) พบรุนแรงสูง 3 แก้ครบ เหลือ 0 · Codex ตรวจแผนฉบับ 12 บล็อก (`agent-team`): สูง 0 · อนุมัติ |
 | ระยะ M (เทรนโมเดล) | ทำแล้ว | YOLO11s · 30 epoch · validation `f1_no_hardhat` 0.946 (Baseline 0.318) · ดู `hw/results/train/COMPARE.md` |
 | ระยะ C (Serving บน GPU) | ทำแล้ว | ความจุ c1 48 · c2 128 · c3 256 · E2E 10/10 · failover รอบแรกไม่ผ่าน (ผิดพลาด 3 คำขอช่วง 40–90 วินาที) · รอบ 2 หลังแก้ `proxy_next_upstream_tries` ผ่าน · ดู `hw/results/serving/SERVING.md` |
 | branch `evidence-live` | ทำแล้ว | heartbeat · timelapse `train.mp4` · `eval.mp4` · commit ปิดงาน (`instances_empty.txt` · `vast_backcheck.mp4` · `vast_billing.csv`) |
 | E1 ปิดงาน · `results/cost.md` | ทำแล้ว | $0.803 (2 instance) ตรงกับ `vast_billing.csv` |
 | E3 `hw/DELIVERY.md` | ทำแล้ว | ส่งมอบได้แบบมีเงื่อนไข |
 | Release `hw-final` (`best.pt` · `baseline.pt`) | ทำตอนติด tag | |
-| ระยะ B (`plan/` · `agent-team/`) | ไม่ได้ทำ | ไม่มีบันทึกจากการรัน `dag-planner` และ `agent-team` จริง จึงไม่เขียนย้อนหลัง |
-| `hw/PROMPTS.md` | ไม่ครบ | เก็บได้เฉพาะพรอมต์และคำตอบของ D3 ใน `hw/results/answers/` |
+| ระยะ B (`plan/` · `agent-team/`) | ทำแล้ว (รอบ 2) | **ขอบเขตจริง:** เว็บรุ่นแรกและสคริปต์ AI/GPU สร้างและ commit ไว้ก่อน (21 ธ.ค.) · โฟลเดอร์ `plan/` และ `agent-team/` ที่ส่งนี้คือ **รอบที่ 2 (`sitegate-r2`, 22 ธ.ค.)** ใช้ `dag-planner` + `agent-team` 12 บล็อก 4 สกิล (Claude 2 + Codex 2 บัญชี) เพื่อแก้ข้อบกพร่อง D1 (`EXP-01…06`), เพิ่ม unit/E2E test และตรวจไขว้ Test Plan · [PLAN](hw/plan/PLAN.md) · [REPORT](hw/plan/REPORT.md) |
+| `hw/PROMPTS.md` | มีของระยะ B และ D3 | พรอมต์ครบ 12 บล็อกของ `agent-team` และพรอมต์ตรวจไขว้ Test Plan |
 
-ข้อที่ยังไม่ผ่าน: failover รอบแรกไม่ผ่าน · ข้อบกพร่องรุนแรงสูง 2 ข้อจาก D1 ยังไม่ได้แก้โค้ด · รายละเอียดใน [hw/DELIVERY.md](hw/DELIVERY.md)
+ข้อที่ยังไม่ผ่าน: failover รอบแรกไม่ผ่าน · รายละเอียดใน [hw/DELIVERY.md](hw/DELIVERY.md)

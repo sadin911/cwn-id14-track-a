@@ -36,7 +36,9 @@ export async function pickNext() {
 }
 
 // X-Upstream อาจมีหลายที่อยู่เมื่อ Failover: ตัวสุดท้ายคือที่ตอบ ตัวก่อนหน้าคือที่เชื่อมต่อไม่ได้
-const addrs = (h) => (h ? h.split(',').map((x) => x.trim()).filter(Boolean) : []);
+// EXP-04: เมื่อไม่มี upstream ใดพร้อม NGINX ใส่ชื่อกลุ่ม (เช่น "ai") แทนที่อยู่ · เก็บเฉพาะค่าแบบ host:port ของเครื่องจริง
+const HOST_PORT = /^(?:\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?):\d{1,5}$/;
+export const addrs = (h) => (h ? h.split(/,|\s:\s/).map((x) => x.trim()).filter((x) => HOST_PORT.test(x)) : []);
 async function markFailed(list) { for (const a of list) await pool.query('INSERT INTO upstream_events (upstream, ok) VALUES ($1,false)', [a]); }
 
 async function finish(it, patch, upstream, ok) {
@@ -73,13 +75,44 @@ export async function processItem(it) {
   return finish(it, patch, upstream, false);
 }
 
+// EXP-01: รายการ PROCESSING ที่ค้างจาก process ก่อน (เว็บรีสตาร์ตระหว่างเรียก AI) · เรียกก่อนเปิด worker เท่านั้น
+// มี web ตัวเดียว จึงไม่มี process อื่นถือรายการเหล่านี้อยู่ · คืนตาม G5: attempts < 3 กลับคิว (คง seq เดิม) · ครบ 3 เป็น ERROR
+export const STUCK_ERROR = 'ค้างขณะประมวลผลเมื่อเว็บเริ่มใหม่ (ครบ 3 ครั้ง)';
+// คืนจำนวนที่กู้คืนเมื่อสำเร็จ (ทั้งหมดใน transaction เดียว) · ล้มเหลวจะ ROLLBACK แล้ว throw ให้ผู้เรียกลองใหม่
+export async function recoverStuck() {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    const back = await c.query("UPDATE items SET status='QUEUED' WHERE status='PROCESSING' AND attempts < 3");
+    const err = await c.query(
+      "UPDATE items SET status='ERROR', model_status='ERROR', error=$1, finished_at=now() WHERE status='PROCESSING' AND attempts >= 3",
+      [STUCK_ERROR]);
+    await c.query('COMMIT');
+    if (back.rowCount || err.rowCount) console.log(`[dispatcher] recovered PROCESSING · queued=${back.rowCount} · error=${err.rowCount}`);
+    return { queued: back.rowCount, error: err.rowCount };
+  } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
+}
+
+// ลองกู้คืนซ้ำจนสำเร็จ (หน่วง 0.5 → สูงสุด 5 วินาที) · ไม่มีทางออกที่เปิด worker ทั้งที่ยังมี PROCESSING ค้าง
+async function recoverUntilDone(sleep) {
+  for (let wait = 500; ; wait = Math.min(wait * 2, 5000)) {
+    try { return await recoverStuck(); } catch (e) { console.error('dispatcher recover:', e?.message); }
+    await sleep(wait);
+  }
+}
+
 export function startDispatcher() {
   const g = globalThis;
   if (g.__dispatcher) return;
   g.__dispatcher = true;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   (async () => {
-    await ready();
+    // ready() อาจ reject เมื่อฐานข้อมูลยังไม่ขึ้นนาน · db.js เก็บ promise ที่ reject ไว้ใน g.__ready จึงล้างก่อนลองใหม่
+    // แล้วกู้คืนให้เสร็จก่อนเปิด worker (EXP-01)
+    for (;;) {
+      try { await ready(); break; } catch (e) { console.error('dispatcher ready:', e?.message); g.__ready = undefined; await sleep(1000); }
+    }
+    await recoverUntilDone(sleep);
     for (let i = 0; i < cfg.workers; i++) {
       (async () => {
         for (;;) {
