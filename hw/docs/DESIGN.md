@@ -17,10 +17,10 @@ flowchart LR
         M0["mock-ai-0 :8000"]
         M1["mock-ai-1 :8000"]
     end
-    subgraph Rented["เครื่องเช่า 1 โหนด × 2 GPU (โหมด GPU · ยังไม่ได้ทำ)"]
+    subgraph Rented["เครื่องเช่า 1 โหนด × 2 GPU (โหมด GPU · แบบที่ 3)"]
         RN["NGINX :8080"]
-        G0["GPU 0 · 8101–8104"]
-        G1["GPU 1 · 8201–8204"]
+        G0["GPU 0 · 8101 · 8102"]
+        G1["GPU 1 · 8201 · 8202"]
     end
     B -->|"HTTP 3430"| W
     W <--> DB

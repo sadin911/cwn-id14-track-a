@@ -79,7 +79,7 @@
 
 ## 4. สิ่งที่รายงานนี้ไม่ได้ครอบคลุม
 
-- NFR-01 ถึง NFR-04 (p95 · error rate · F1) ต้องวัดบน GPU ในระยะ M/C ยังไม่ได้ทำ
+- NFR-01 ถึง NFR-04 (p95 · error rate · F1) วัดบน GPU แยกจากรายงานนี้ ผลอยู่ใน `results/serving/SERVING.md` และ `results/train/COMPARE.md`
 - ค่าขอบที่ยังไม่มี TC: G2 (5 MB − 1) · G3 (ด่วน 1) · G6 (P + n = 199) · ดู [TEST-PLAN §5](TEST-PLAN.md) (G10 89.9/90.0/90.1 มีครบแล้วหลังตรวจไขว้ D3)
 - สิทธิ์ `/telemetry` ของ `reviewer1` ไม่มี TC ยืนยันหรือห้าม เพราะข้อกำหนดไม่ชัด (TEST-PLAN §5 · EXP-09)
 - การสำรวจ (D1) ดู [EXPLORATION.md](EXPLORATION.md) · การตรวจไขว้แผน (D3) ดู [PLAN-REVIEW.md](PLAN-REVIEW.md)

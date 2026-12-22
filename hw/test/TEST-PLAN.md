@@ -4,7 +4,7 @@
 
 ## 1. ขอบเขตและวิธีทดสอบ
 
-- **ขอบเขต:** เว็บโหมดจำลอง (`AI_MODE=mock`) เท่านั้น · Test Case ทั้ง 42 ข้อรันกับ `mock-ai-0/1` ผ่าน NGINX ในเครื่องเดียว · **ไม่ครอบคลุม** การทดสอบบน GPU จริง (คุณภาพโมเดล NFR-03/04 · SLO ความจุ NFR-01/02 · Failover บน GPU) ซึ่งเป็นงานระยะ M/C
+- **ขอบเขต:** เว็บโหมดจำลอง (`AI_MODE=mock`) เท่านั้น · Test Case ทั้ง 42 ข้อรันกับ `mock-ai-0/1` ผ่าน NGINX ในเครื่องเดียว · **ไม่ครอบคลุม** การทดสอบบน GPU จริง (คุณภาพโมเดล NFR-03/04 · SLO ความจุ NFR-01/02 · Failover บน GPU) ซึ่งวัดแยกในระยะ M/C แล้ว ดู `results/serving/SERVING.md` และ `results/train/COMPARE.md`
 - **เครื่องมือ:** Playwright (`@playwright/test` ^1.64) · `workers: 1` (แชร์ฐานข้อมูลเดียวกัน ทดสอบทีละข้อ) · `retries: 0` · timeout ต่อข้อ 120 วินาที · บันทึกวิดีโอทุกข้อ แล้วแปลงเป็น GIF ด้วย `hw/test/make-gifs.sh`
 - **ก่อนทุกข้อ:** `POST /api/test/reset` (ล้างข้อมูล) และเปิด Dispatcher
 - **การรัน:** `cd hw/app && docker compose up -d --build` แล้ว `cd hw/test/e2e && npm install && npx playwright test` · เปิดโหมดบั๊กด้วย `BUG_MODE=1` ใน `.env` (ดู [BUG-HUNT.md](BUG-HUNT.md)) · ถ้าพอร์ต 3430 ไม่ว่าง เปิดเว็บที่พอร์ต 3431 ด้วย `-f ../test/evidence/exploration/scripts/port-3431.override.yml` แล้วรันด้วย `BASE_URL=http://127.0.0.1:3431` (`playwright.config.js` อ่าน `BASE_URL`)
@@ -183,6 +183,6 @@ US ที่เป็น Must ทุกเรื่องมี TC ≥ 1 ยก�
 | EX-7 | Test Case ที่ล้มเพราะ "เว็บผิด" ที่ยังไม่แก้ | **0** | 0 |
 | EX-8 | Charter ที่สำรวจแล้ว | ≥ 4 จาก 4 | **5 จาก 5** (ดู [EXPLORATION.md](EXPLORATION.md)) |
 | EX-9 | แผนผ่านการตรวจไขว้ | ข้อบกพร่องรุนแรงสูงที่ยังไม่แก้ 0 ข้อ | ตรวจแล้ว (Google Gemini · Antigravity) · พบสูง 3 ข้อ (H-1…H-3) แก้ครบ · **เหลือ 0** (ดู [PLAN-REVIEW.md](PLAN-REVIEW.md)) |
-| — | p95 · error rate · F1 ฯลฯ บน GPU | นอกขอบเขตของแผนนี้ (ระยะ M/C) | ยังไม่ได้ทำ |
+| — | p95 · error rate · F1 ฯลฯ บน GPU | นอกขอบเขตของแผนนี้ (ระยะ M/C) | วัดแล้วในระยะ M/C · ดู [DELIVERY](../DELIVERY.md) หัวข้อ 5 |
 
 เงื่อนไข "พร้อมส่งมอบ" ของส่วนเว็บโหมดจำลอง: EX-1 ถึง EX-9 ครบตามตารางข้างบน (รอบรันล่าสุดหลังแก้แผนตามการตรวจไขว้ D3) · งานบน GPU อยู่นอกแผนนี้
